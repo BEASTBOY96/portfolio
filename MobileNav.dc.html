@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<sc-if value="{{ show }}" hint-placeholder-val="{{ false }}">
+<div aria-hidden="true" style="height:{{ spacerH }};width:100%"></div>
+<div style="position:fixed;top:0;left:0;right:0;z-index:1000;pointer-events:auto;height:72px;padding:0 20px;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;background:{{ barBg }};-webkit-backdrop-filter:{{ barBlur }};backdrop-filter:{{ barBlur }};box-shadow:{{ barShadow }};transition:background .25s,box-shadow .25s">
+<sc-if value="{{ hasBack }}" hint-placeholder-val="{{ false }}"><a href="{{ backHref }}" aria-label="Back to work" style="display:flex;align-items:center;gap:8px;height:44px;padding:0 16px 0 12px;border-radius:22px;background:{{ btnBg }};box-shadow:{{ btnShadow }};transition:background .25s,box-shadow .25s;color:#0f1115;font:500 15px/1 'Schibsted Grotesk',sans-serif;text-decoration:none"><span aria-hidden="true" style="font-size:18px">←</span>Work</a></sc-if>
+<sc-if value="{{ noBack }}" hint-placeholder-val="{{ true }}"><a href="Portfolio Home v2.dc.html" aria-label="Kavin Madheswaran, home" style="display:block"><dc-import name="Logo" size="44" hint-size="44px,44px"></dc-import></a></sc-if>
+<button onClick="{{ toggle }}" aria-label="Open menu" aria-expanded="{{ openStr }}" style="appearance:none;border:0;margin:0;cursor:pointer;width:44px;height:44px;border-radius:50%;background:{{ btnBg }};box-shadow:{{ btnShadow }};transition:background .25s,box-shadow .25s;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0">
+  <span style="display:block;width:18px;height:2px;border-radius:1px;background:#0f1115"></span>
+  <span style="display:block;width:18px;height:2px;border-radius:1px;background:#0f1115"></span>
+</button>
+</div>
+<sc-if value="{{ open }}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-modal="true" aria-label="Menu" style="position:fixed;inset:0;z-index:2000;background:#FFFFFF;display:flex;flex-direction:column;padding:28px 24px 40px;box-sizing:border-box;font-family:'Schibsted Grotesk',sans-serif">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <a href="Portfolio Home v2.dc.html" aria-label="Kavin Madheswaran, home" style="display:block"><dc-import name="Logo" size="48" hint-size="48px,48px"></dc-import></a>
+    <button onClick="{{ toggle }}" aria-label="Close menu" style="appearance:none;border:0;margin:0;cursor:pointer;width:44px;height:44px;border-radius:50%;background:#F1F2F4;color:#0f1115;font:400 24px/1 'Schibsted Grotesk',sans-serif;display:grid;place-items:center;padding:0">×</button>
+  </div>
+  <nav style="display:flex;flex-direction:column;gap:8px;margin-top:56px">
+    <sc-for list="{{ links }}" as="l" hint-placeholder-count="3">
+      <a href="{{ l.href }}" aria-current="{{ l.cur }}" style="display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid #EDEEF0;font:400 34px/1.15 'Newsreader',serif;color:{{ l.color }};text-decoration:none">{{ l.label }}<span aria-hidden="true" style="font:400 18px/1 'Schibsted Grotesk',sans-serif;color:#9AA0AA">→</span></a>
+    </sc-for>
+  </nav>
+  <div style="margin-top:auto;display:flex;gap:20px;font-size:15px">
+    <a href="mailto:kvnkmr449@gmail.com" style="color:#3f4550">Email</a>
+    <a href="https://www.linkedin.com/in/kavin-madheswaran/" target="_blank" rel="noopener" style="color:#3f4550">LinkedIn</a>
+    <a href="https://www.behance.net/kavin_madheswaran" target="_blank" rel="noopener" style="color:#3f4550">Behance</a>
+  </div>
+</div>
+</sc-if>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:390,&quot;height&quot;:700},&quot;current&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;work&quot;,&quot;about&quot;,&quot;love&quot;,&quot;&quot;],&quot;default&quot;:&quot;work&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  state = { open: false, narrow: false, scrolled: false };
+  componentDidMount() {
+    this.onResize = () => { const n = window.innerWidth < 900; if (n !== this.state.narrow) this.setState({ narrow: n, open: n ? this.state.open : false }); };
+    this.onResize(); window.addEventListener('resize', this.onResize); this.componentDidUpdate();
+    this.onScroll = () => { const sc = window.scrollY > 8; if (sc !== this.state.scrolled) this.setState({ scrolled: sc }); };
+    this.onScroll(); window.addEventListener('scroll', this.onScroll, { passive: true });
+    this.onKey = e => { if (e.key === 'Escape' && this.state.open) this.setOpen(false); };
+    window.addEventListener('keydown', this.onKey);
+  }
+  componentDidUpdate() { document.querySelectorAll('[data-desktop-logo]').forEach(el => { el.style.display = this.state.narrow ? 'none' : ''; }); }
+  componentWillUnmount() { window.removeEventListener('scroll', this.onScroll); window.removeEventListener('resize', this.onResize); window.removeEventListener('keydown', this.onKey); document.documentElement.style.overflow = ''; }
+  setOpen(o) { document.documentElement.style.overflow = o ? 'hidden' : ''; this.setState({ open: o }); }
+  renderVals() {
+    const cur = this.props.current || '';
+    const links = [['work', 'Work', 'Portfolio Home v2.dc.html'], ['about', 'About', 'About.dc.html'], ['love', 'Things I love', 'Play.dc.html']]
+      .map(([k, label, href]) => ({ label, href, cur: k === cur ? 'page' : 'false', color: k === cur ? '#0f1115' : '#5f6672' }));
+    const sc = this.state.scrolled;
+    return { hasBack: !!this.props.back, noBack: !this.props.back, backHref: 'Portfolio Home v2.dc.html', spacerH: (this.props.spacer || 0) + 'px', barBg: sc ? 'rgba(255,255,255,.9)' : 'rgba(255,255,255,0)', barBlur: sc ? 'blur(12px)' : 'none', barShadow: sc ? '0 1px 0 rgba(15,17,21,.06), 0 6px 16px -6px rgba(15,17,21,.14)' : 'none', btnBg: sc ? 'transparent' : 'rgba(255,255,255,.9)', btnShadow: sc ? 'none' : '0 1px 2px rgba(15,17,21,.08),0 4px 14px rgba(15,17,21,.08)', show: this.state.narrow, open: this.state.open, openStr: String(this.state.open), toggle: () => this.setOpen(!this.state.open), links };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<script src="./mute.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<script src="./sfx.js"></script>
+<style>footer a{text-decoration:none}@keyframes bulmaIn{from{opacity:0;transform:translateY(60px)}to{opacity:1;transform:none}}@keyframes bubbleIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}@keyframes radarSweep{to{transform:rotate(360deg)}}@keyframes blipPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.6);opacity:.55}}@keyframes beamShot{0%{transform:scaleX(0);opacity:1}55%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}@keyframes nimbusBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}@keyframes nimbusFly{0%{transform:translate(0,0) scale(1)}25%{transform:translate(-6px,6px) scale(.95)}100%{transform:translate(40px,-240px) scale(.4) rotate(-12deg);opacity:0}}</style>
+</helmet>
+<footer ref="{{ rootRef }}" style="position:relative;background:linear-gradient(#004e9f calc(80% - 749px), #2085c7 calc(80% - 538px), #70bee4 calc(80% - 327px), #a4d9f2 calc(80% - 186px), #caeaf6 calc(80% - 73px), #e4f3f7 calc(80% - 3px), #9fcaf2 calc(80% + 1px), #88bff1 calc(80% + 25px), #54b2e9 calc(80% + 130px), #1d7bca calc(80% + 236px), #063782 calc(80% + 377px));color:#fff;font:400 18px/1.6 'Schibsted Grotesk',sans-serif;overflow:hidden;min-height:clamp(560px,43vw,660px);display:flex;flex-direction:column">{{ huntModal }}
+  <div aria-hidden="true" style="position:absolute;left:50%;top:calc(80% - 749px);width:1800px;height:1125px;margin-left:{{ seaML }};background:url('assets/kame-sea.jpg') 0 0/100% 100% no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%);pointer-events:none"></div>
+  <div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(rgba(0,55,125,.55) 0%,rgba(0,60,130,0) 42%,rgba(0,60,130,0) 72%,rgba(0,40,100,.45) 100%);pointer-events:none"></div>
+  <div style="position:relative;width:100%;max-width:{{ maxW }};margin:0 auto;padding:clamp(72px,7vw,112px) clamp(20px,4vw,64px) 24px;box-sizing:border-box;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:40px">
+    <div style="flex:1 1 440px;min-width:0">
+      <p style="margin:0 0 14px;font:600 12px/1 'Schibsted Grotesk';letter-spacing:.08em;text-transform:uppercase;color:#fff">Say hello</p>
+      <h2 style="margin:0;font:500 clamp(30px,3.8vw,48px)/1.12 'Newsreader',serif;max-width:640px;text-wrap:balance;text-shadow:0 1px 2px rgba(0,40,100,.35), 0 2px 24px rgba(0,40,100,.55)">Got something messy? Let’s make it simple.</h2>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:24px">
+        <a href="{{ mailto }}" aria-label="Email" title="Email" style="width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(0,45,105,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background .2s, transform .2s" style-hover="background:rgba(0,45,105,.8);transform:translateY(-2px);opacity:1"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"></rect><path d="M4 7l8 6 8-6"></path></svg></a>
+        <a href="https://www.linkedin.com/in/kavin-madheswaran/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn" style="width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(0,45,105,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background .2s, transform .2s" style-hover="background:rgba(0,45,105,.8);transform:translateY(-2px);opacity:1"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.79-1.7-2.79-1.7 0-1.96 1.33-1.96 2.7V21h-4z"></path></svg></a>
+        <a href="https://www.behance.net/kavin_madheswaran" target="_blank" rel="noopener" aria-label="Behance" title="Behance" style="width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(0,45,105,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background .2s, transform .2s" style-hover="background:rgba(0,45,105,.8);transform:translateY(-2px);opacity:1"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.2 11.3c.9-.4 1.4-1.1 1.4-2.1 0-2-1.5-2.7-3.4-2.7H1.5v11h4.9c1.9 0 3.8-.9 3.8-3.1 0-1.4-.7-2.5-2-3.1zM3.7 8.3h2.1c.8 0 1.5.2 1.5 1.1 0 .8-.6 1.1-1.3 1.1H3.7zm2.4 7.4H3.7v-3h2.4c1 0 1.6.4 1.6 1.5s-.7 1.5-1.6 1.5zM16.9 9.3c-2.5 0-4.2 1.9-4.2 4.3 0 2.5 1.6 4.2 4.2 4.2 1.9 0 3.2-.9 3.8-2.7h-2c-.2.7-1.1 1-1.7 1-1.3 0-2-.7-2-2h5.8c.1-2.6-1.3-4.8-3.9-4.8zm-1.9 3.4c.1-1.1.8-1.8 1.9-1.8 1.1 0 1.7.7 1.8 1.8zM14.6 6.8h4.6V8h-4.6z"></path></svg></a>
+        <a href="assets/Kavin_M_Product_Designer_Resume.pdf" download="Kavin Madheswaran - Product Designer Resume.pdf" aria-label="Resume" title="Resume" style="width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(0,45,105,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background .2s, transform .2s" style-hover="background:rgba(0,45,105,.8);transform:translateY(-2px);opacity:1"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5M9 13h6M9 17h4"></path></svg></a>
+      </div>
+    </div>
+    <sc-if value="{{ wideScreen }}" hint-placeholder-val="{{ true }}">
+    <div style="flex:none;margin-left:auto;display:flex;flex-direction:column;align-items:center;gap:14px;width:220px;padding-top:24px;margin-top:-24px">
+      <div style="position:relative">
+        
+        <span aria-hidden="true" style="position:absolute;left:50%;top:-14px;width:10px;height:9px;margin-left:-5px;background:linear-gradient(90deg,#c9c7b9,#f4f2e8 50%,#c9c7b9);border:1.5px solid #8f8d80;border-bottom:0"></span>
+        <span aria-hidden="true" style="position:absolute;left:50%;top:-24px;width:32px;height:11px;margin-left:-16px;border-radius:3px;background:repeating-linear-gradient(90deg,#f6f5ee 0 2px,#c9c7b9 2px 3.5px);border:1.5px solid #8f8d80;box-sizing:border-box"></span>
+        <div onClick="{{ radarClick }}" role="img" aria-label="{{ radarLabel }}" style="position:relative;width:112px;height:112px;border-radius:50%;overflow:hidden;cursor:{{ radarCursor }};background:radial-gradient(circle at 45% 40%,#5fd05a 0%,#3fae3f 55%,#2a8a30 100%);box-shadow:inset 0 0 14px rgba(0,50,0,.45), 0 0 0 7px #eceadf, 0 0 0 8.5px #8f8d80, 0 10px 24px rgba(0,30,80,.3)">
+            <div aria-hidden="true" style="position:absolute;inset:0;background-image:linear-gradient(rgba(10,60,15,.55) 1px,transparent 1px),linear-gradient(90deg,rgba(10,60,15,.55) 1px,transparent 1px);background-size:16px 16px;background-position:-0.5px -0.5px"></div>
+            <div aria-hidden="true" style="position:absolute;inset:0;animation:radarSweep 3s linear infinite;background:conic-gradient(from 0deg, rgba(220,255,200,.45), rgba(220,255,200,0) 60deg, rgba(220,255,200,0))"></div>
+            <span aria-hidden="true" style="position:absolute;left:8%;top:30%;width:120%;height:12px;background:rgba(255,255,255,.16);transform:rotate(-45deg);transform-origin:0 50%"></span>
+            <span aria-hidden="true" style="position:absolute;left:44%;top:96%;width:70%;height:7px;background:rgba(255,255,255,.12);transform:rotate(-45deg);transform-origin:0 50%"></span>
+            <span aria-hidden="true" style="position:absolute;left:50%;top:50%;width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-bottom:7px solid #e8261c;margin:-5px 0 0 -4px"></span>
+            <sc-for list="{{ blips }}" as="b" hint-placeholder-count="0">
+              <span onMouseEnter="{{ b.enter }}" onMouseLeave="{{ b.leave }}" style="position:absolute;left:{{ b.x }};top:{{ b.y }};width:14px;height:14px;margin:-7px 0 0 -7px;display:grid;place-items:center;cursor:default">
+                <span style="width:7px;height:7px;border-radius:50%;background:#FFF6A8;box-shadow:0 0 6px #FFE36B, 0 0 0 1.5px rgba(180,140,0,.5);animation:blipPulse 1.4s ease-in-out infinite;animation-delay:{{ b.delay }}"></span>
+              </span>
+            </sc-for>
+          </div>
+        </div>
+          <div style="font:700 12px/1.4 'Space Mono',ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#fff;text-align:center;background:rgba(0,40,90,.66);padding:6px 12px;border-radius:999px;white-space:nowrap;">{{ radarText }}</div>
+    </div>
+    </sc-if>
+  </div>
+  <div aria-hidden="true" style="flex:1"></div>
+<sc-if value="{{ wideScreen }}" hint-placeholder-val="{{ true }}">
+  <div style="position:relative;width:100%;max-width:{{ maxW }};margin:0 auto;padding:0 clamp(20px,4vw,64px) 28px;box-sizing:border-box">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px 32px;padding-top:18px;border-top:1px solid rgba(255,255,255,.3);font-size:14px;color:#E6F3FF">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px">
+        <span>{{ note }}</span>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px">
+        <nav style="display:flex;gap:20px;font-size:14px">
+          <a href="Portfolio Home v2.dc.html" style="color:#fff">Work</a>
+          <a href="About.dc.html" style="color:#fff">About</a>
+          <a href="Play.dc.html" style="color:#fff">Things I love</a>
+        </nav>
+        <span>© 2026</span>
+        <button onClick="{{ toggleMute }}" aria-pressed="{{ mutedAria }}" aria-label="{{ muteLabel }}" title="{{ muteLabel }}" style="width:34px;height:34px;padding:0;border-radius:50%;border:1.5px solid rgba(255,255,255,.6);background:transparent;color:#fff;cursor:pointer;display:grid;place-items:center;transition:transform .25s cubic-bezier(.34,1.56,.64,1), background .2s" style-hover="transform:translateY(-3px);background:rgba(255,255,255,.14)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"></path><sc-if value="{{ muted }}" hint-placeholder-val="{{ false }}"><path d="M16 9.5l5 5M21 9.5l-5 5"></path></sc-if><sc-if value="{{ unmuted }}" hint-placeholder-val="{{ true }}"><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.2 6.5a8 8 0 0 1 0 11"></path></sc-if></svg></button>
+        <button onClick="{{ toTop }}" aria-label="Back to top" style="width:34px;height:34px;border-radius:50%;border:1.5px solid rgba(255,255,255,.6);background:transparent;color:#fff;font:500 16px/1 'Schibsted Grotesk';cursor:pointer;display:grid;place-items:center;transition:transform .25s cubic-bezier(.34,1.56,.64,1), background .2s" style-hover="transform:translateY(-3px);background:rgba(255,255,255,.14)">↑</button>
+      </div>
+    </div>
+  </div>
+</sc-if>
+<sc-if value="{{ narrowScreen }}" hint-placeholder-val="{{ false }}">
+  <div style="position:relative;padding:0 16px 16px">
+    <div style="display:flex;flex-direction:column;gap:14px;padding:0 4px;text-shadow:0 1px 3px rgba(0,30,80,.45);color:#E6F3FF;font-size:14px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+        <span>© 2026 · {{ note }}</span>
+        <div style="display:flex;gap:8px;flex:none"><button onClick="{{ toggleMute }}" aria-pressed="{{ mutedAria }}" aria-label="{{ muteLabel }}" style="flex:none;width:44px;height:44px;padding:0;border-radius:50%;border:1.5px solid rgba(255,255,255,.6);background:transparent;color:#fff;cursor:pointer;display:grid;place-items:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"></path><sc-if value="{{ muted }}" hint-placeholder-val="{{ false }}"><path d="M16 9.5l5 5M21 9.5l-5 5"></path></sc-if><sc-if value="{{ unmuted }}" hint-placeholder-val="{{ true }}"><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.2 6.5a8 8 0 0 1 0 11"></path></sc-if></svg></button><button onClick="{{ toTop }}" aria-label="Back to top" style="flex:none;width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.6);background:transparent;color:#fff;font:500 16px/1 'Schibsted Grotesk';cursor:pointer;display:grid;place-items:center">↑</button></div>
+      </div>
+    </div>
+  </div>
+</sc-if>
+</footer>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1200,&quot;height&quot;:620},&quot;note&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Designed and built by Kavin.&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;email&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;kvnkmr449@gmail.com&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  state = { copied: false, shot: 0, found: [], hover: null, pwr: 0, flying: false };
+  rootRef = React.createRef();
+  PLACES = { 1: 'About', 2: 'Home', 3: 'Home', 4: 'About', 5: 'Infinity case study', 6: 'Pills Code case study', 7: 'About' };
+  POS = { 1: [30, 34], 2: [70, 26], 3: [78, 58], 4: [24, 66], 5: [52, 80], 6: [62, 44], 7: [38, 20] };
+  read() { try { return JSON.parse(localStorage.getItem('kavin-orbs') || '[]'); } catch (e) { return []; } }
+  componentDidMount() {
+    const pre = () => { const im = new Image(); im.decoding = 'async'; im.src = 'assets/bulma-radar-v3.webp'; im.decode && im.decode().catch(() => {}); this.bulmaPre = im; };
+    if (document.readyState === 'complete') pre(); else window.addEventListener('load', pre, { once: true });
+    this.onNarrow = () => { const n = window.innerWidth < 900; if (n !== this.state.narrow) this.setState({ narrow: n }); }; this.onNarrow(); window.addEventListener('resize', this.onNarrow);
+    this.sync = () => this.setState({ found: this.read() });
+    this.onMute = () => this.setState({ muted: !!(window.KMute && window.KMute.get()) }); window.addEventListener('kmute', this.onMute); this.onMute();
+    this.sync(); window.addEventListener('korbs', this.sync); window.addEventListener('storage', this.sync);
+    this.onHunt = () => { if (!document.documentElement.dataset.kdragon) this.setState({ hunt: true }); }; window.addEventListener('khunt', this.onHunt);
+    const el = this.rootRef.current;
+    if (el && 'IntersectionObserver' in window) {
+      this.io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting) && !this.scanned) { this.scanned = true; } }, { threshold: 0.3 });
+      this.io.observe(el);
+    }
+  }
+  componentWillUnmount() { window.removeEventListener('khunt', this.onHunt); window.removeEventListener('korbs', this.sync); window.removeEventListener('storage', this.sync); this.io && this.io.disconnect(); clearTimeout(this.t); cancelAnimationFrame(this.raf); clearTimeout(this.ft); }
+  scan() {
+    const t0 = performance.now(), D = 1400;
+    const step = () => { const p = Math.min(1, (performance.now() - t0) / D); this.setState({ pwr: Math.round((1 - Math.pow(1 - p, 3)) * 9001) }); if (p < 1) this.raf = requestAnimationFrame(step); else window.KSFX && window.KSFX.blip(1800); };
+    step();
+  }
+  starBg(n) {
+    const L = { 1: [[50, 52, 15]], 2: [[36, 46, 12], [64, 58, 12]], 3: [[34, 40, 11], [66, 40, 11], [50, 66, 11]], 4: [[34, 36, 10.5], [66, 36, 10.5], [34, 64, 10.5], [66, 64, 10.5]], 5: [[32, 32, 9.5], [68, 32, 9.5], [50, 50, 9.5], [32, 68, 9.5], [68, 68, 9.5]] };
+    const ring = (k, rr, r) => [[50, 50, r]].concat(Array.from({ length: k }, (_, i) => { const a = (-90 + i * 360 / k) * Math.PI / 180; return [50 + Math.cos(a) * rr, 50 + Math.sin(a) * rr, r]; }));
+    L[6] = ring(5, 25, 8.5); L[7] = ring(6, 26, 8);
+    const pts = (cx, cy, R) => Array.from({ length: 10 }, (_, i) => { const a = (-90 + i * 36) * Math.PI / 180, r = i % 2 ? R * 0.42 : R; return (cx + Math.cos(a) * r).toFixed(1) + ',' + (cy + Math.sin(a) * r).toFixed(1); }).join(' ');
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">' + (L[n] || L[1]).map(([x, y, r]) => '<polygon fill="#d7261e" points="' + pts(x, y, r) + '"/>').join('') + '</svg>';
+    return 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")';
+  }
+  huntModal(left) {
+    if (!this.state.hunt || !window.ReactDOM || !window.ReactDOM.createPortal) return null;
+    const h = React.createElement, close = () => this.setState({ hunt: false });
+    const ball = (n, on) => h('span', { key: n, title: n + '-star', style: { position: 'relative', width: 30, height: 30, borderRadius: '50%', background: on ? 'radial-gradient(circle at 34% 30%, #fff7dc 0 10%, #ffc35a 32%, #f5891a 68%, #c95a0b 100%)' : '#eef0f3', boxShadow: on ? '0 0 10px rgba(255,170,40,.6)' : 'inset 0 0 0 1.5px #d9dce2' } }, on ? h('span', { style: { position: 'absolute', inset: 0, background: this.starBg(n) + ' center/100% 100% no-repeat' } }) : null);
+    const found = 7 - left.length;
+    return h('span', { style: { display: 'contents' } }, window.ReactDOM.createPortal(
+      h('div', { role: 'dialog', 'aria-modal': true, 'aria-label': 'The Dragon Ball hunt', onClick: close, style: { position: 'fixed', inset: 0, zIndex: 3000, background: 'rgba(4,20,45,.6)', display: 'grid', placeItems: 'safe center', overflowY: 'auto', padding: 24, fontFamily: "'Schibsted Grotesk',sans-serif" } },
+        h('div', { onClick: e => e.stopPropagation(), style: { position: 'relative', width: '100%', maxWidth: 760, marginTop: 'min(90px, 12vh)', marginBottom: 24, display: 'grid', gridTemplateColumns: '280px minmax(0,1fr)', background: '#fff', color: '#0f1115', borderRadius: 24, boxShadow: '0 30px 80px rgba(0,0,0,.35)' } },
+          h('div', { style: { position: 'relative', borderRadius: '24px 0 0 24px', background: 'radial-gradient(120% 90% at 40% 30%, #FFF4C2 0%, #FFE27A 55%, #F9C93A 100%)', overflow: 'visible' } },
+            h('div', { 'aria-hidden': true, style: { position: 'absolute', inset: 0, borderRadius: '24px 0 0 24px', backgroundImage: 'radial-gradient(rgba(180,100,10,.18) 1.2px, transparent 1.4px)', backgroundSize: '10px 10px' } }),
+            h('div', { style: { position: 'absolute', left: -44, bottom: 0, zIndex: 2, width: 322, clipPath: 'inset(-400px -400px 0 -400px)' } }, h('img', { src: 'assets/bulma-radar-v3.webp', alt: 'Bulma holding the Dragon Radar', width: 522, height: 754, decoding: 'sync', style: { display: 'block', width: '100%', filter: 'drop-shadow(0 16px 24px rgba(0,0,0,.25))', height: 'auto', aspectRatio: '522 / 754', maxWidth: 'none', borderRadius: '0 0 0 24px', willChange: 'transform, opacity', animation: 'bulmaIn .45s cubic-bezier(.2,.9,.3,1.15) .05s both' } }))
+          ),
+          h('div', { style: { position: 'relative', padding: '34px 34px 30px', minHeight: 360, display: 'flex', flexDirection: 'column' } },
+            h('button', { onClick: close, 'aria-label': 'Close', style: { all: 'unset', cursor: 'pointer', position: 'absolute', top: 16, right: 20, fontSize: 22, color: '#9aa0aa', lineHeight: 1 } }, '×'),
+            h('p', { style: { margin: '0 0 12px', font: "700 11px/1 'Space Mono',monospace", letterSpacing: '.12em', textTransform: 'uppercase', color: '#B4500A' } }, 'Dragon Ball hunt'),
+            h('h3', { style: { margin: '0 0 12px', font: "400 30px/1.15 'Newsreader',serif", textWrap: 'balance' } }, 'Seven Dragon Balls are hidden on this site.'),
+            h('p', { style: { margin: '0 0 22px', color: '#3f4550', fontSize: 16, lineHeight: 1.55 } }, 'I built the radar. You do the legwork. Click a ball when you spot one. Find all seven and Shenron grants you a wish.'),
+            h('div', { style: { display: 'flex', alignItems: 'center', gap: 6, marginBottom: 8, flexWrap: 'wrap' } }, [1, 2, 3, 4, 5, 6, 7].map(n => ball(n, !left.includes(n)))),
+            h('p', { style: { margin: '0 0 24px', fontSize: 14, color: '#5f6672' } }, (found === 0 ? 'None found yet.' : found + ' of 7 found.') + ' Hover the radar blips to see which page each is on.'),
+            h('div', { style: { marginTop: 'auto' } }, h('button', { onClick: close, style: { all: 'unset', cursor: 'pointer', display: 'inline-block', background: '#0f1115', color: '#fff', borderRadius: 999, padding: '12px 24px', fontWeight: 600, fontSize: 15 } }, found === 0 ? 'Start looking' : 'Keep looking'))
+          )
+        )
+      ), document.body));
+  }
+  renderVals() {
+    const email = this.props.email ?? 'kvnkmr449@gmail.com';
+    const { copied, found, hover, pwr, flying } = this.state;
+    const left = [1, 2, 3, 4, 5, 6, 7].filter(n => !found.includes(n));
+    const h = hover && left.includes(hover) ? hover : null;
+    return {
+      note: this.props.note ?? 'Designed and built by Kavin.',
+      muted: !!this.state.muted, unmuted: !this.state.muted, mutedAria: this.state.muted ? 'true' : 'false', muteLabel: this.state.muted ? 'Unmute sounds' : 'Mute sounds', toggleMute: () => { if (window.KMute) window.KMute.toggle(); },
+      email, copied, rootRef: this.rootRef, mailto: 'mailto:' + email,
+      copyLabel: copied ? 'Copied ✓' : 'Copy',
+      chipBg: copied ? '#1A86C9' : '#E3F1FB',
+      chipFg: copied ? '#fff' : '#0E5E96',
+      copyGlow: copied ? '0 0 0 4px rgba(143,211,255,.45), 0 0 34px rgba(93,182,255,.9)' : '0 0 0 rgba(0,0,0,0)',
+      copy: () => {
+        try { navigator.clipboard.writeText(email); } catch (e) {}
+        window.KSFX && window.KSFX.zap();
+        this.setState({ copied: false }, () => this.setState({ copied: true }));
+        clearTimeout(this.t); this.t = setTimeout(() => this.setState({ copied: false }), 1800);
+      },
+      blips: left.map((n, i) => ({ x: this.POS[n][0] + '%', y: this.POS[n][1] + '%', delay: (i * 0.2).toFixed(1) + 's',
+        enter: () => { window.KSFX && window.KSFX.ping(); this.setState({ hover: n }); }, leave: () => this.setState({ hover: null }) })),
+      radarText: left.length === 0 ? 'All seven found · tap to summon' : h ? `${'★'.repeat(h)} somewhere on ${this.PLACES[h]}` : `Dragon Radar · ${left.length} left`,
+      radarLabel: `Dragon Radar. ${left.length} Dragon Balls left to find.`,
+      radarCursor: 'pointer', wideScreen: !this.state.narrow, narrowScreen: !!this.state.narrow, seaML: this.state.narrow ? '-1110px' : '-982px', maxW: this.props.wide ? '1440px' : '1200px',
+      radarClick: () => { if (left.length === 0) { window.dispatchEvent(new Event('ksummon')); return; } this.setState({ hunt: true }); },
+      huntModal: this.huntModal(left),
+      toTop: () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        document.querySelectorAll('*').forEach(el => { if (el.scrollTop > 0 && el.scrollHeight > el.clientHeight + 200) el.scrollTo({ top: 0, behavior: 'smooth' }); });
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

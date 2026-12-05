@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About · Kavin Madheswaran</title>
+<meta name="description" content="Kavin Madheswaran is a product designer working on fintech and healthcare products. Case studies, process and a few surprises.">
+<meta property="og:title" content="About · Kavin Madheswaran">
+<meta property="og:description" content="Kavin Madheswaran is a product designer working on fintech and healthcare products. Case studies, process and a few surprises.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#FFFFFF">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<script src="./mute.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Sacramento&family=Allura&family=Nothing+You+Could+Do&family=Caveat:wght@500&family=Homemade+Apple&family=Mrs+Saint+Delafield&family=Reenie+Beanie&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script src="./sfx.js"></script>
+<script src="./kanji-tip.js"></script>
+<style>@keyframes penWrite{from{clip-path:inset(-20% 100% -40% -10%)}to{clip-path:inset(-20% -10% -40% -10%)}}@keyframes auraFlash{0%{text-shadow:0 0 0 rgba(255,200,61,0)}35%{text-shadow:0 0 14px #FFD35A,0 0 34px rgba(255,170,30,.9),0 0 60px rgba(255,150,20,.5)}100%{text-shadow:0 0 0 rgba(255,200,61,0)}}@keyframes stampIn{0%{opacity:0;transform:scale(2.2) rotate(-24deg)}60%{opacity:1;transform:scale(.92) rotate(-10deg)}100%{opacity:1;transform:scale(1) rotate(-12deg)}}@keyframes scouterShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-4px)}40%{transform:translateX(4px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}body{margin:0;background:#FFFFFF}a{color:#0f1115;text-decoration:none}a:hover{opacity:.6}</style>
+</helmet>
+<dc-import name="Loader" hint-size="0px,0px"></dc-import>
+<div style="background:#FFFFFF;color:#0f1115;font:400 18px/1.65 'Schibsted Grotesk',sans-serif;overflow-x:clip"><div style="position:relative;z-index:1;background:#FFFFFF">
+  <div style="display:flex;max-width:1440px;margin:0 auto;padding:0 clamp(20px,4vw,64px) 160px;box-sizing:border-box">
+    <sc-if value="{{ notNarrow }}" hint-placeholder-val="{{ true }}">
+    <aside style="width:max(0px, min(300px, (100vw - 899px) * 1000));flex:none;overflow:clip;padding-left:32px;margin-left:-32px;padding-right:240px;margin-right:-240px;padding-bottom:150px;position:relative;z-index:5;pointer-events:none">
+      <div style="position:sticky;top:0;width:120px">
+      <div style="padding-top:56px;pointer-events:auto;width:68px">
+        <a href="Portfolio Home v2.dc.html" aria-label="Kavin Madheswaran, home" style="display:block;width:68px;height:68px">
+          <dc-import name="Logo" size="68" hint-size="68px,68px"></dc-import>
+        </a>
+      </div>
+      <div style="margin-top:calc(50vh - 200px);pointer-events:auto;width:120px">
+        <nav onMouseLeave="{{ navLeave }}" style="position:relative;display:flex;flex-direction:column;gap:18px;font-size:16px;line-height:26px">
+          <a href="Portfolio Home v2.dc.html" onMouseEnter="{{ nav0 }}" style="color:#5f6672;display:block;height:26px">Work</a>
+          <a href="Play.dc.html" onMouseEnter="{{ nav1 }}" style="color:#5f6672;display:block;height:26px">Things I love</a>
+          <a href="About.dc.html" onMouseEnter="{{ nav2 }}" style="color:#0f1115;font-weight:500;display:block;height:26px">About</a>
+        </nav>
+      </div>
+      </div>
+    </aside>
+    </sc-if>
+
+    <main style="position:relative;flex:1;min-width:0;max-width:760px;padding:clamp(56px,8vw,110px) 0 0">
+      <sc-if value="{{ narrow }}" hint-placeholder-val="{{ false }}">
+        <div style="margin:-24px 0 48px"><dc-import name="MobileNav" current="about" spacer="48" hint-size="100%,48px"></dc-import></div>
+      </sc-if>
+
+      <div onMouseEnter="{{ fanOpen }}" onMouseLeave="{{ fanClose }}" style="position:relative;width:280px;max-width:100%;height:230px;margin-bottom:64px">
+        <sc-for list="{{ photos }}" as="ph" hint-placeholder-count="3">
+          <div style="position:absolute;top:0;left:0;width:180px;padding:9px 9px 28px;background:#fff;border:1px solid #e6e8ec;border-radius:6px;box-shadow:0 18px 40px rgba(15,17,21,.10), 0 2px 6px rgba(15,17,21,.05);transform:{{ ph.t }};z-index:{{ ph.z }};transition:transform .45s cubic-bezier(.34,1.4,.64,1)">
+            <div style="width:100%;aspect-ratio:1/1;border-radius:3px;overflow:hidden;background:#eef0f3">
+              <img src="{{ ph.src }}" alt="{{ ph.alt }}" draggable="false" style="display:block;width:100%;height:100%;object-fit:cover">
+            </div>
+          </div>
+        </sc-for>
+        <dc-import name="Orb" n="1" size="20" style="position:absolute;left:calc(100% + 18px);top:236px;z-index:10" hint-size="20px,20px"></dc-import>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:{{ stampGap }};flex-wrap:nowrap;margin:0 0 36px">
+        <h1 aria-label="hi, I’m Kavin" style="font-family:{{ nameFamily }};font-weight:{{ nameWeight }};font-size:{{ nameSize }};line-height:1.25;color:#2C35D2;-webkit-text-stroke:{{ nameStroke }};margin:0;cursor:default;min-height:1.25em">{{ hello }}</h1>
+        {{ stamp }}
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:22px;font-size:18px;line-height:1.6;max-width:680px;text-wrap:pretty">
+        <p style="margin:0">I’m a product designer based in Bengaluru, currently designing the Pills ecosystem at Aphom, a suite of digital tools for community pharmacies across the UK, expanding into Europe. Before that, I was the founding designer at Infinity (Y Combinator).</p>
+        <p style="margin:0">I’ve worked across healthcare, pharmacy technology, SaaS and operational products, taking ambiguous problems through research, product definition, information architecture, interaction design and prototyping.</p>
+        <p style="margin:0">Earlier experience in mechanical engineering gives me a systems-thinking, process-oriented approach, especially for products with complex workflows, operational constraints and multiple stakeholders.</p>
+      </div>
+      <div style="display:flex;margin-top:32px">
+        <a href="assets/Kavin_M_Product_Designer_Resume.pdf" download="Kavin Madheswaran - Product Designer Resume.pdf" style="display:inline-flex;align-items:center;gap:10px;padding:12px 20px;border-radius:999px;background:#0f1115;color:#ffffff;font:600 15px/1 'Schibsted Grotesk',sans-serif;text-decoration:none;transition:transform .2s cubic-bezier(.2,.8,.2,1)" style-hover="transform:translateY(-2px)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>Download resume</a>
+      </div>
+
+
+      <section style="margin-top:110px;position:relative">
+        <h2 style="font:500 clamp(28px,2.6vw,34px)/1.2 'Newsreader',serif;margin:0 0 40px">Sagas</h2>
+        <dc-import name="Orb" n="4" size="20" style="position:absolute;right:4px;top:10px" hint-size="20px,20px"></dc-import>
+        <div style="display:flex;flex-direction:column">
+          <sc-for list="{{ sagas }}" as="r" hint-placeholder-count="3">
+            <div style="display:flex;flex-wrap:wrap;gap:12px clamp(24px,4vw,56px);padding:28px 0;border-top:1px solid #E7E8EB">
+              <div style="flex:1 1 180px;max-width:240px;display:flex;flex-direction:column;gap:8px">
+                <span style="font:700 12px/1 'Space Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#C2410C">{{ r.saga }}</span>
+                <span style="font-size:15px;color:#5f6672">{{ r.meta }}</span>
+              </div>
+              <div style="flex:3 1 340px;min-width:0;display:flex;flex-direction:column;gap:6px">
+                <div style="display:flex;align-items:center;gap:12px"><span style="width:36px;height:36px;flex:none;border-radius:8px;overflow:hidden;background:#FFFFFF;border:1px solid #E7E8EB;display:grid;place-items:center"><img src="{{ r.logo }}" alt="" style="width:100%;height:100%;object-fit:{{ r.fit }}"></span><div style="font-size:18px;font-weight:600;line-height:1.4;color:#0f1115">{{ r.title }}</div></div>
+                <div style="font-size:16px;color:#4a505b;text-wrap:pretty">{{ r.note }}</div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+
+      <section style="margin-top:120px">
+        <h2 style="font:500 clamp(28px,2.6vw,34px)/1.2 'Newsreader',serif;margin:0 0 32px">Skills and approach</h2>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:32px 48px;padding-top:28px;border-top:1px solid #E7E8EB"><div style="display:flex;flex-direction:column;gap:14px"><span style="font:700 12px/1 'Space Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#C2410C">Craft</span><ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:16px;color:#0f1115"><li>Product discovery</li><li>Interaction design</li><li>Information architecture</li><li>Visual design</li><li>Design systems</li><li>Usability testing</li></ul></div><div style="display:flex;flex-direction:column;gap:14px"><span style="font:700 12px/1 'Space Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#C2410C">Tools</span><ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:16px;color:#0f1115"><li>Figma</li><li>Framer</li><li>Adobe Creative Suite</li><li>AI-assisted prototyping</li></ul></div><div style="display:flex;flex-direction:column;gap:14px"><span style="font:700 12px/1 'Space Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#C2410C">Approach</span><ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:16px;color:#0f1115"><li>Questioning assumptions</li><li>Simplifying complexity</li><li>Thinking in systems</li><li>Designing with intent</li><li>Collaborating early</li></ul></div></div>
+      </section>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:72px 48px;margin-top:120px">
+        <sc-for list="{{ capsuleGroups }}" as="g" hint-placeholder-count="2">
+          <section>
+            <h2 style="font:500 clamp(28px,2.6vw,34px)/1.2 'Newsreader',serif;margin:0 0 32px">{{ g.title }}</h2>
+            
+            <div style="display:flex;flex-direction:column;gap:14px">
+              <sc-for list="{{ g.feats }}" as="f" hint-placeholder-count="0"><div style="display:flex;align-items:center;gap:14px;padding:14px 22px;border:1.5px solid #0f1115;border-radius:28px;background:#FFFFFF"><span style="position:relative;width:36px;height:36px;flex:none;display:grid;place-items:center;border-radius:50%;background:{{ f.bg }}"><span aria-hidden="true" style="font:600 14px/1 'Schibsted Grotesk',sans-serif;color:#5f6672">{{ f.initial }}</span><sc-if value="{{ f.logo }}" hint-placeholder-val="{{ false }}"><img src="{{ f.logo }}" alt="{{ f.school }} logo" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain"></sc-if></span><div style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:16px;font-weight:500;line-height:1.35;color:#0f1115">{{ f.title }}</span><span style="font-size:15px;color:#5f6672">{{ f.school }} · {{ f.years }}</span></div></div></sc-for>
+              <sc-for list="{{ g.items }}" as="c" hint-placeholder-count="2">
+                <button onClick="{{ c.toggle }}" aria-expanded="{{ c.open }}" style="all:unset;cursor:pointer;display:block;position:relative;overflow:hidden;border:1.5px solid #0f1115;border-radius:{{ c.radius }};background:#fff;transition:border-radius .35s cubic-bezier(.34,1.3,.64,1), box-shadow .3s;box-shadow:{{ c.shadow }}">
+                  <span aria-hidden="true" style="position:absolute;top:0;bottom:0;right:0;width:{{ c.capW }};background:#2C35D2;transition:width .4s cubic-bezier(.34,1.3,.64,1)"></span>
+                  <span aria-hidden="true" style="position:absolute;top:0;bottom:0;right:{{ c.capW }};width:1.5px;background:#0f1115;transition:right .4s cubic-bezier(.34,1.3,.64,1)"></span>
+                  <span style="position:relative;display:flex;align-items:center;gap:14px;padding:16px 74px 16px 22px">
+                    <span style="font:700 12px/1 'Space Mono',monospace;color:#5f6672;flex:none">{{ c.no }}</span>
+                    <span style="font-size:16px;font-weight:500;line-height:1.35;text-wrap:pretty">{{ c.title }}</span>
+                  </span>
+                  <span style="position:relative;display:grid;grid-template-rows:{{ c.rows }};transition:grid-template-rows .35s ease">
+                    <span style="overflow:hidden"><span style="display:block;padding:0 74px 18px 22px;font-size:16px;color:#3f4550;margin-left:42px">{{ c.meta }}</span></span>
+                  </span>
+                </button>
+              </sc-for>
+            </div>
+          </section>
+        </sc-for>
+      </div>
+
+      <div style="position:relative;height:1px;margin-top:80px"><dc-import name="Orb" n="7" size="20" style="position:absolute;right:4px;bottom:-60px" hint-size="20px,20px"></dc-import></div>
+    </main>
+  </div>
+
+</div><div style="position:sticky;bottom:0;z-index:0"><dc-import name="Footer" wide="{{ true }}" hint-size="100%,340px"></dc-import></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;nameFont&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Allura&quot;,&quot;Nothing You Could Do&quot;,&quot;Caveat&quot;,&quot;Homemade Apple&quot;,&quot;Mrs Saint Delafield&quot;,&quot;Reenie Beanie&quot;,&quot;Sacramento&quot;],&quot;default&quot;:&quot;Allura&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Greeting&quot;}}">
+class Component extends DCLogic {
+  state = { fan: false, narrow: false, run: 0, navI: 2, ghostI: 2, ghostFade: true, skill: -1, open: {}, charge: 0, charging: false, fired: false, pwr: 0 };
+  NAVH = 44;
+  componentDidMount() {
+    this.onResize = () => { const n = window.innerWidth < 900, w = window.innerWidth >= 1360; if (n !== this.state.narrow || w !== this.state.wide) this.setState({ narrow: n, wide: w }); };
+    this.onResize();
+    window.addEventListener('resize', this.onResize);
+    this.onDragon = (e) => this.setState({ dragon: !!e.detail }); window.addEventListener('kdragon', this.onDragon);
+    this.scheduleStamp();
+  }
+  componentWillUnmount() { window.removeEventListener('resize', this.onResize); clearTimeout(this.st); cancelAnimationFrame(this.raf); this.stopSnd && this.stopSnd(); }
+  timing() {
+    const text = 'hi, I’m Kavin'; let t = 0.25; const out = [];
+    [...text].forEach(ch => { const d = ch === ' ' ? 0.05 : ch === ',' || ch === '’' ? 0.12 : 0.16; out.push({ ch, d, at: t }); t += d + (ch === ' ' ? 0.12 : 0.02); });
+    return { out, total: t };
+  }
+  reduce() { return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
+  scheduleStamp() { clearTimeout(this.st); if (this.reduce()) return; this.st = setTimeout(() => window.KSFX && window.KSFX.thud(), (this.timing().total + 0.55) * 1000); }
+  hello() {
+    const { out, total } = this.timing(), r = this.reduce();
+    const kids = out.map((o, i) => React.createElement('span', { key: i, 'aria-hidden': true, style: { display: 'inline-block', whiteSpace: 'pre', animation: r ? 'none' : `penWrite ${o.d}s linear ${o.at.toFixed(2)}s both` } }, o.ch));
+    return React.createElement('span', { key: this.state.run, style: { display: 'inline-block' } }, kids);
+  }
+  stamp() {
+    const { total } = this.timing(), r = this.reduce();
+    return React.createElement('span', { key: 's' + this.state.run, role: 'img', 'aria-label': '悟, Go: enlightenment. Goku’s symbol', tabIndex: 0, 'data-kanji': '悟', 'data-kanji-read': 'Go · enlightenment', 'data-kanji-meaning': 'Goku’s symbol. Always learning, always levelling up.', style: { cursor: 'default', outline: 'none', WebkitTouchCallout: 'none', WebkitUserSelect: 'none', userSelect: 'none', width: this.state.narrow ? 44 : 66, height: this.state.narrow ? 44 : 66, flex: 'none', borderRadius: '50%', background: '#fff', boxShadow: '0 0 0 3px #F97316, 0 6px 16px rgba(249,115,22,.25)', display: 'grid', placeItems: 'center', transform: 'rotate(-12deg)', animation: r ? 'none' : `stampIn .45s cubic-bezier(.3,1.4,.6,1) ${(total + 0.45).toFixed(2)}s both` } }, React.createElement('img', { src: 'assets/kanji-go.png', alt: '', style: { width: '100%', height: '100%', display: 'block' } }));
+  }
+  navTo(i) {
+    if (i === this.state.navI) return;
+    this.setState({ ghostI: this.state.navI, ghostFade: false, navI: i }, () => requestAnimationFrame(() => this.setState({ ghostFade: true })));
+  }
+  tickCharge = () => {
+    if (!this.state.charging) return;
+    const p = Math.min(1, (performance.now() - this.t0) / 1500);
+    this.setState({ charge: p });
+    if (p >= 1) { this.fire(); return; }
+    this.raf = requestAnimationFrame(this.tickCharge);
+  };
+  fire() {
+    this.stopSnd && this.stopSnd(); this.stopSnd = null;
+    window.KSFX && window.KSFX.blast();
+    this.setState({ charging: false, fired: true, charge: 1 });
+    setTimeout(() => { window.location.href = 'mailto:kvnkmr449@gmail.com?subject=Hello%20Kavin'; }, 650);
+    setTimeout(() => this.setState({ fired: false, charge: 0 }), 2200);
+  }
+  renderVals() {
+    const f = this.state.fan, s = this.state;
+    const pos = this.state.narrow
+      ? ['translate(0px,10px) rotate(-6deg)', 'translate(28px,4px) rotate(-1deg)', 'translate(56px,8px) rotate(4deg)']
+      : f
+      ? ['translate(-10px,14px) rotate(-7deg)', 'translate(162px,0px) rotate(-1deg)', 'translate(334px,12px) rotate(5deg)']
+      : ['translate(0px,0px) rotate(0deg)', 'translate(36px,0px) rotate(0deg)', 'translate(72px,0px) rotate(0deg)'];
+    const ph = ['Photo 3', 'Photo 2', 'Portrait'];
+    const skills = [
+      ['Product discovery', 'Framing ambiguous problems before anyone opens Figma.'],
+      ['UX research', 'User interviews, contextual enquiry and research synthesis.'],
+      ['Information architecture', 'Turning complex workflows into structures people can find their way through.'],
+      ['Interaction design', 'Journeys, flows and the states in between.'],
+      ['Rapid prototyping', 'Rapid and AI-assisted prototypes to explore, communicate and validate.'],
+      ['Design systems', 'Reusable components, patterns and visual standards.'],
+      ['Systems thinking', 'From manufacturing lines to pharmacy workflows: designing around real operational constraints.']
+    ];
+    const capsule = (key, items) => items.map((it, i) => {
+      const id = key + i, open = !!s.open[id];
+      return { ...it, no: 'No.' + String(i + 1).padStart(2, '0'), open, radius: open ? '22px' : '999px', capW: open ? '14px' : '56px', rows: open ? '1fr' : '0fr', shadow: open ? '4px 4px 0 #0f1115' : '0 0 0 rgba(0,0,0,0)',
+        toggle: () => { window.KSFX && window.KSFX.pop(); this.setState(st => ({ open: { ...st.open, [id]: !st.open[id] } })); } };
+    });
+    const c = s.charge, pwr = s.pwr;
+    return {
+      narrow: s.narrow, notNarrow: !s.narrow, stampGap: s.narrow ? '12px' : '22px',
+      hello: this.hello(), stamp: this.stamp(),
+      ...(() => { const F = {
+        'Allura': ["'Allura',cursive", 400, 'clamp(62px,6.8vw,90px)', '0.5px #2C35D2'],
+        'Nothing You Could Do': ["'Nothing You Could Do',cursive", 400, 'clamp(46px,5.4vw,72px)', '0.6px #2C35D2'],
+        'Caveat': ["'Caveat',cursive", 500, 'clamp(64px,7.4vw,100px)', '0px transparent'],
+        'Homemade Apple': ["'Homemade Apple',cursive", 400, 'clamp(40px,4.6vw,62px)', '0px transparent'],
+        'Mrs Saint Delafield': ["'Mrs Saint Delafield',cursive", 400, 'clamp(80px,9vw,124px)', '0.8px #2C35D2'],
+        'Reenie Beanie': ["'Reenie Beanie',cursive", 400, 'clamp(70px,8vw,110px)', '0.4px #2C35D2'],
+        'Sacramento': ["'Sacramento',cursive", 400, 'clamp(64px,7vw,96px)', '1.2px #2C35D2']
+      }; const f = F[this.props.nameFont] || F['Allura']; return { nameFamily: f[0], nameWeight: f[1], nameSize: this.state.narrow ? 'clamp(44px,13vw,60px)' : f[2], nameStroke: f[3] }; })(),
+      rewrite: () => { const now = Date.now(); if (now - (this.lastRun || 0) < 3200) return; this.lastRun = now; this.setState(st => ({ run: st.run + 1 })); this.scheduleStamp(); },
+      fanOpen: () => this.setState({ fan: true }), fanClose: () => this.setState({ fan: false }),
+      photos: pos.map((t, i) => ({ t, z: i + 1, id: 'about-photo-' + (3 - i), ph: ph[i], src: ['assets/about/bench-v3.jpg', 'assets/about/indoor-v2.jpg', 'assets/about/portrait.jpg'][i], alt: ['Kavin on a garden bench', 'Kavin smiling, indoors', 'Kavin among pine trees'][i] })),
+      barTop: (s.navI * this.NAVH + 4) + 'px', ghostTop: (s.ghostI * this.NAVH + 4) + 'px',
+      ghostO: s.ghostI === s.navI ? 0 : s.ghostFade ? 0 : 0.8, ghostS: s.ghostFade ? 0.1 : 1, ghostTr: s.ghostFade ? 'opacity .35s, transform .35s' : 'none',
+      nav0: () => this.navTo(0), nav1: () => this.navTo(1), nav2: () => this.navTo(2), navLeave: () => this.navTo(2),
+      skills: skills.map(([name], i) => ({ name, stars: Array.from({ length: i + 1 }, (_, j) => j), starPx: (i > 3 ? 9 : i > 0 ? 12 : 18) + 'px',
+        t: s.skill === i ? 'scale(1.18) translateY(-4px)' : 'scale(1)', glow: s.skill === i ? 'inset -3px -4px 8px rgba(140,50,0,.35), 0 0 26px rgba(255,170,40,.85)' : 'inset -3px -4px 8px rgba(140,50,0,.35), 0 4px 10px rgba(200,90,10,.18)',
+        enter: () => { if (s.skill !== i) { window.KSFX && window.KSFX.chime(i + 1); this.setState({ skill: i }); } } })),
+      skillLeave: () => {},
+      skillName: s.skill < 0 ? '' : `${s.skill + 1}-star · ${skills[s.skill][0]}`,
+      skillNote: s.skill < 0 ? '' : skills[s.skill][1],
+      sagas: [
+        { id: 'exp-aphom', logo: 'assets/logos/aphom.png', fit: 'contain', saga: 'Pills saga', title: 'Aphom — Product Designer', meta: 'March 2026 – Present', note: 'Leading end-to-end design for Pills, a government-funded pharmacy technology suite: Prescribe, Verify, Stock, Code and Deliver. Three products launched and three in pilot, used by around 40 pharmacies and 2 pharmacy chains.' },
+        { id: 'exp-infinity', logo: 'assets/logos/infinity.png', fit: 'cover', saga: 'Infinity saga', title: 'Infinity (Y Combinator) — Founding Product Designer', meta: 'January 2024 – March 2026', note: 'Joined as a design intern and became the founding designer in June 2024. Led 0→1 design for a cross-border payments platform that onboarded 25,000+ customers, and contributed to cutting monthly transaction failures from 16% to 2%. Also owned the brand, design system and website, working directly with the founders.' },
+        { id: 'exp-coloredcow', logo: 'assets/logos/coloredcow.png', fit: 'contain', saga: 'ColoredCow saga', title: 'ColoredCow — Product Design Intern', meta: 'June 2023 – July 2023', note: 'Redesigned the careers experience and hiring workflows.' },
+        { id: 'exp-tafe', logo: 'assets/logos/tafe.png', fit: 'contain', saga: 'Origin saga', title: 'TAFE — Senior Engineer', meta: 'August 2018 – July 2022', note: 'Designed and maintained production equipment and its operator-facing HMI, working closely with operators on the shop floor. Six Sigma and Design Thinking Champion for the Doddaballapur plant.' }
+      ],
+      capsuleGroups: [
+        { title: 'Training arc', items: [], feats: [
+          { title: 'Master of Design — Industrial Design', school: 'Indian Institute of Technology Roorkee', years: '2022 – 2024', logo: 'assets/logos/iit-roorkee.png', initial: '', bg: 'transparent' },
+          { title: 'Bachelor of Engineering — Mechanical Engineering', school: 'Thiagarajar College of Engineering', years: '2015 – 2018', logo: 'assets/logos/thiagarajar.png', initial: '', bg: 'transparent' },
+          { title: 'Diploma — Mechanical Engineering', school: 'Kongu Polytechnic College', years: '2012 – 2015', logo: '', initial: 'K', bg: '#F1EFEC' }
+        ] }
+      ],
+      chargeW: (c * 100).toFixed(1) + '%',
+      chargeGlow: s.fired ? '0 0 0 6px rgba(143,211,255,.5), 0 0 80px 20px rgba(93,182,255,.9)' : `0 0 ${Math.round(c * 50)}px ${Math.round(c * 12)}px rgba(93,182,255,${(0.2 + c * 0.6).toFixed(2)})`,
+      chargeShake: s.charging && c > 0.6 ? `translate(${(Math.random() * 3 - 1.5).toFixed(1)}px,${(Math.random() * 2 - 1).toFixed(1)}px)` : 'none',
+      chargeLabel: s.fired ? 'Opening your email…' : s.charging ? (c < 0.5 ? 'Charging…' : 'Almost there…') : 'Hold to charge',
+      chargeHint: s.fired ? 'Message incoming.' : this.released ? 'Keep holding until it’s fully charged.' : 'Press and hold the button. Or just write to kvnkmr449@gmail.com.',
+      chargeStart: (e) => { if (s.fired || s.charging) return; e && e.currentTarget && e.pointerId != null && e.currentTarget.setPointerCapture && e.currentTarget.setPointerCapture(e.pointerId); this.t0 = performance.now(); this.stopSnd = window.KSFX ? window.KSFX.charge() : null; this.setState({ charging: true }, () => { this.raf = requestAnimationFrame(this.tickCharge); }); },
+      chargeKey: (e) => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); if (!s.charging && !s.fired) { this.t0 = performance.now(); this.stopSnd = window.KSFX ? window.KSFX.charge() : null; this.setState({ charging: true }, () => { this.raf = requestAnimationFrame(this.tickCharge); }); } } },
+      chargeEnd: () => { if (!this.state.charging) return; cancelAnimationFrame(this.raf); this.stopSnd && this.stopSnd(); this.stopSnd = null; this.released = true; this.setState({ charging: false, charge: 0 }); },
+      noMenu: (e) => e.preventDefault(),
+      wide: !!s.wide, pwrVis: (s.dragon || s.narrow) ? 'hidden' : 'visible',
+      pwrR: s.wide ? '24px' : '14px', pwrGap: s.wide ? '12px' : '8px', pwrPad: s.wide ? '10px 16px 10px 12px' : '6px 12px 6px 6px',
+      pwrFs: s.wide ? '15px' : '12px', pwrMin: s.wide ? '150px' : '0px',
+      pwrText: pwr > 9000 ? (s.wide ? 'OVER 9000!!' : '9000+!') : String(pwr).padStart(4, '0'),
+      pwrAnim: pwr > 9000 ? 'scouterShake .5s ease-in-out 2' : 'none'
+    };
+  }
+}
+</script>
+</body>
+</html>

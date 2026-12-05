@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>@keyframes ldTrail{0%,100%{transform:scaleX(.4);opacity:.3}50%{transform:scaleX(1);opacity:1}}@keyframes ldBob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-5px) rotate(1.5deg)}}@keyframes ldGo{0%{transform:translateX(0)}25%{transform:translateX(-10px)}100%{transform:translateX(60vw) scale(.8);opacity:0}}</style>
+</helmet>
+<sc-if value="{{ show }}" hint-placeholder-val="{{ false }}">
+  <div aria-label="Loading" role="status" style="position:fixed;inset:0;z-index:5000;background:#FFFFFF;display:grid;place-items:center;opacity:{{ o }};transition:opacity .4s ease .2s;pointer-events:{{ pe }}">
+    <div style="position:relative;width:120px;height:90px">
+      <sc-for list="{{ streaks }}" as="s" hint-placeholder-count="0">
+        <span aria-hidden="true" style="position:absolute;right:30px;top:{{ s.top }};width:{{ s.w }};height:1.5px;border-radius:2px;background:linear-gradient(90deg,rgba(15,17,21,0),rgba(15,17,21,.22));transform-origin:100% 50%;animation:ldTrail {{ s.dur }} ease-in-out {{ s.delay }} infinite"></span>
+      </sc-for>
+      <div style="position:absolute;left:50%;top:50%;width:76px;margin:-44px 0 0 -38px;animation:{{ goAnim }}">
+        <img src="assets/goku-nimbus.png" alt="" style="display:block;width:100%;height:auto;animation:ldBob 1.1s ease-in-out infinite">
+      </div>
+    </div>
+  </div>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;disabled&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;}}">
+class Component extends DCLogic {
+  state = { show: false, leaving: false };
+  KEY = 'kavin-loaded';
+  componentDidMount() {
+    let seen = false; try { seen = sessionStorage.getItem(this.KEY) === '1'; } catch (e) {}
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (seen || reduce || this.props.disabled) return;
+    this.setState({ show: true });
+    const t0 = performance.now(), MIN = 600;
+    const done = () => { const wait = Math.max(0, MIN - (performance.now() - t0)); this.t1 = setTimeout(() => this.leave(), wait); };
+    if (document.readyState === 'complete') done(); else { this.onLoad = done; window.addEventListener('load', done, { once: true }); }
+    this.tMax = setTimeout(() => this.leave(), 4000);
+  }
+  componentWillUnmount() { clearTimeout(this.t1); clearTimeout(this.t2); clearTimeout(this.tMax); this.onLoad && window.removeEventListener('load', this.onLoad); }
+  leave() {
+    if (this.state.leaving) return;
+    clearTimeout(this.tMax);
+    try { sessionStorage.setItem(this.KEY, '1'); } catch (e) {}
+    this.setState({ leaving: true });
+    this.t2 = setTimeout(() => this.setState({ show: false }), 800);
+  }
+  renderVals() {
+    const l = this.state.leaving;
+    const streaks = [['52%', '46px', '1.1s', '0s'], ['66%', '30px', '1.1s', '-.35s'], ['78%', '40px', '1.1s', '-.7s']].map(a => ({ top: a[0], w: a[1], dur: a[2], delay: a[3] }));
+    return { show: this.state.show, streaks, o: l ? 0 : 1, pe: l ? 'none' : 'auto', goAnim: l ? 'ldGo .7s cubic-bezier(.5,0,.6,1) both' : 'none' };
+  }
+}
+</script>
+</body>
+</html>
