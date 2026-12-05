@@ -8,6 +8,7 @@
 <body>
 <x-dc>
 <helmet>
+<script src="./features.js"></script>
 <script src="./mute.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
 <script src="./sfx.js"></script>
@@ -27,7 +28,7 @@
         <a href="assets/Kavin_M_Product_Designer_Resume.pdf" download="Kavin Madheswaran - Product Designer Resume.pdf" aria-label="Resume" title="Resume" style="width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(0,45,105,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background .2s, transform .2s" style-hover="background:rgba(0,45,105,.8);transform:translateY(-2px);opacity:1"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5M9 13h6M9 17h4"></path></svg></a>
       </div>
     </div>
-    <sc-if value="{{ wideScreen }}" hint-placeholder-val="{{ true }}">
+    <sc-if value="{{ radarOn }}" hint-placeholder-val="{{ true }}">
     <div style="flex:none;margin-left:auto;display:flex;flex-direction:column;align-items:center;gap:14px;width:220px;padding-top:24px;margin-top:-24px">
       <div style="position:relative">
         
@@ -90,6 +91,7 @@ class Component extends DCLogic {
   POS = { 1: [30, 34], 2: [70, 26], 3: [78, 58], 4: [24, 66], 5: [52, 80], 6: [62, 44], 7: [38, 20] };
   read() { try { return JSON.parse(localStorage.getItem('kavin-orbs') || '[]'); } catch (e) { return []; } }
   componentDidMount() {
+    this.onFeat = () => this.forceUpdate(); window.addEventListener('kfeatures', this.onFeat);
     const pre = () => { const im = new Image(); im.decoding = 'async'; im.src = 'assets/bulma-radar-v3.webp'; im.decode && im.decode().catch(() => {}); this.bulmaPre = im; };
     if (document.readyState === 'complete') pre(); else window.addEventListener('load', pre, { once: true });
     this.onNarrow = () => { const n = window.innerWidth < 900; if (n !== this.state.narrow) this.setState({ narrow: n }); }; this.onNarrow(); window.addEventListener('resize', this.onNarrow);
@@ -164,7 +166,7 @@ class Component extends DCLogic {
         enter: () => { window.KSFX && window.KSFX.ping(); this.setState({ hover: n }); }, leave: () => this.setState({ hover: null }) })),
       radarText: left.length === 0 ? 'All seven found · tap to summon' : h ? `${'★'.repeat(h)} somewhere on ${this.PLACES[h]}` : `Dragon Radar · ${left.length} left`,
       radarLabel: `Dragon Radar. ${left.length} Dragon Balls left to find.`,
-      radarCursor: 'pointer', wideScreen: !this.state.narrow, narrowScreen: !!this.state.narrow, seaML: this.state.narrow ? '-1110px' : '-982px', maxW: this.props.wide ? '1440px' : '1200px',
+      radarCursor: 'pointer', radarOn: !this.state.narrow && !(window.KFEATURES && window.KFEATURES.dragonHunt === false), wideScreen: !this.state.narrow, narrowScreen: !!this.state.narrow, seaML: this.state.narrow ? '-1110px' : '-982px', maxW: this.props.wide ? '1440px' : '1200px',
       radarClick: () => { if (left.length === 0) { window.dispatchEvent(new Event('ksummon')); return; } this.setState({ hunt: true }); },
       huntModal: this.huntModal(left),
       toTop: () => {

@@ -56,7 +56,7 @@ class Component extends DCLogic {
     const links = [['work', 'Work', 'Portfolio Home v2.dc.html'], ['about', 'About', 'About.dc.html'], ['love', 'Things I love', 'Play.dc.html']]
       .map(([k, label, href]) => ({ label, href, cur: k === cur ? 'page' : 'false', color: k === cur ? '#0f1115' : '#5f6672' }));
     const sc = this.state.scrolled;
-    return { hasBack: !!this.props.back, noBack: !this.props.back, backHref: 'Portfolio Home v2.dc.html', spacerH: (this.props.spacer || 0) + 'px', barBg: sc ? 'rgba(255,255,255,.9)' : 'rgba(255,255,255,0)', barBlur: sc ? 'blur(12px)' : 'none', barShadow: sc ? '0 1px 0 rgba(15,17,21,.06), 0 6px 16px -6px rgba(15,17,21,.14)' : 'none', btnBg: sc ? 'transparent' : 'rgba(255,255,255,.9)', btnShadow: sc ? 'none' : '0 1px 2px rgba(15,17,21,.08),0 4px 14px rgba(15,17,21,.08)', show: this.state.narrow, open: this.state.open, openStr: String(this.state.open), toggle: () => this.setOpen(!this.state.open), links };
+    return { hasBack: !!this.props.back, noBack: !this.props.back, backHref: 'Portfolio Home v2.dc.html', spacerH: (this.props.spacer || 0) + 'px', barBg: sc ? 'rgba(255,255,255,.98)' : 'rgba(255,255,255,0)', barBlur: sc ? 'blur(12px)' : 'none', barShadow: sc ? '0 1px 0 rgba(15,17,21,.06), 0 6px 16px -6px rgba(15,17,21,.14)' : 'none', btnBg: sc ? 'transparent' : 'rgba(255,255,255,.9)', btnShadow: sc ? 'none' : '0 1px 2px rgba(15,17,21,.08),0 4px 14px rgba(15,17,21,.08)', show: this.state.narrow, open: this.state.open, openStr: String(this.state.open), toggle: () => this.setOpen(!this.state.open), links };
   }
 }
 </script>

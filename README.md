@@ -34,6 +34,7 @@ Imported into pages with `<dc-import name="…">`.
 | `support.js` | Runtime that renders `.dc.html` files. Do not edit |
 | `mute.js` | Global mute button, first-visit sound modal, pointer tip. State in `localStorage.kSoundOff` / `kSoundModal`. `?soundintro` in the URL forces the modal |
 | `sfx.js` | Short synthesized UI sounds (`window.KSFX`) |
+| `features.js` | Site switches. `dragonHunt: false` hides the Dragon Balls, radar and Shenron everywhere |
 | `lock.js` | Password locks for case studies. Edit `PASSWORD` and the `locked` true/false list at the top |
 | `kanji-tip.js` | Hover tooltips for the kanji seals |
 | `image-slot.js` | Image placeholder element, used on Home and Things I love only |

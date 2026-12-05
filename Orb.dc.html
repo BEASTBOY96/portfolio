@@ -8,6 +8,7 @@
 <body>
 <x-dc>
 <helmet>
+<script src="./features.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
 <script src="./sfx.js"></script>
 <style>@keyframes wishBlack{from{opacity:0}to{opacity:1}}@keyframes wishRing{0%{transform:rotate(0deg) scale(1.15);opacity:0}12%{opacity:1}75%{transform:rotate(900deg) scale(.85);opacity:1}100%{transform:rotate(1500deg) scale(0);opacity:0}}@keyframes wishLight{0%,72%{transform:scale(0);opacity:0}80%{transform:scale(1.15);opacity:1}100%{transform:scale(.9);opacity:.6}}@keyframes wishRaysIn{from{opacity:0}to{opacity:1}}@keyframes wishRaysSpin{to{transform:rotate(360deg)}}@keyframes wishDragon{0%{opacity:0;transform:translate(-50%,-50%) scale(.2);filter:brightness(4) blur(6px)}60%{opacity:1;filter:brightness(1.6) blur(0)}100%{opacity:1;transform:translate(-50%,-50%) scale(1);filter:drop-shadow(0 0 30px rgba(120,255,140,.35))}}@keyframes wishUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}</style>
@@ -117,6 +118,7 @@ class Component extends DCLogic {
   }
   maybePreload() { if (this.read().length >= 5) { const go = () => this.assets(); window.requestIdleCallback ? requestIdleCallback(go, { timeout: 3000 }) : setTimeout(go, 1500); } }
   componentDidMount() {
+    this.onFeat = () => this.forceUpdate(); window.addEventListener('kfeatures', this.onFeat);
     this.onKey = (e) => { if (e.key === 'Escape' && this.state.wish && !this.state.scattering) this.closeWish(); }; window.addEventListener('keydown', this.onKey);
     this.onRz = () => { const n = window.innerWidth < 900; if (n !== this.state.narrow) this.setState({ narrow: n }); }; this.onRz(); window.addEventListener('resize', this.onRz);
     this.sync = () => { const f = this.read().includes(this.n); if (f !== this.state.found) this.setState({ found: f }); this.maybePreload(); };
@@ -193,7 +195,7 @@ class Component extends DCLogic {
     const size = parseInt(this.props.size ?? 22, 10) || 22;
     return {
       px: size + 'px',
-      show: !this.state.found && !this.state.narrow, 
+      show: !this.state.found && !this.state.narrow && !(window.KFEATURES && window.KFEATURES.dragonHunt === false), 
       collect: this.collect, starBg: this.starBg(this.n), toast: this.state.toast, toastText: this.state.toastText,
       wish: this.state.wish, wishText: this.state.wishText, wishTitle: this.state.wishTitle, choosing: this.state.choosing !== false,
       ring: [0, 1, 2, 3, 4, 5, 6].map(i => ({ ...this.ringPos(i), sb: this.starBg(i + 1) })),
