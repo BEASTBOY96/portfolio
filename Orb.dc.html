@@ -127,13 +127,21 @@ class Component extends DCLogic {
     this.onSummon = () => { if (!window.__kDragonUp) { window.__kDragonUp = true; this.summon(); setTimeout(() => { window.__kDragonUp = false; }, 500); } };
     window.addEventListener('ksummon', this.onSummon);
   }
+  liftLayers(on) {
+    if (!on) { (this._lifted || []).forEach(([el, z, p]) => { el.style.zIndex = z; el.style.position = p; }); this._lifted = null; return; }
+    if (this._lifted) return;
+    const d = document.querySelector('[aria-label="The dragon appears"]'); if (!d) return;
+    this._lifted = []; let el = d.parentElement;
+    while (el && el !== document.body) { const cs = getComputedStyle(el); if (cs.position === 'sticky' || cs.position === 'fixed' || (cs.position !== 'static' && cs.zIndex !== 'auto') || cs.transform !== 'none') { this._lifted.push([el, el.style.zIndex, el.style.position]); if (cs.position === 'static') el.style.position = 'relative'; el.style.zIndex = '2147483000'; } el = el.parentElement; }
+  }
   componentDidUpdate() {
+    this.liftLayers(!!this.state.wish);
     const s = this.state, p = this._ps || {};
     const granted = (s.grantKey || 0) !== (p.grantKey || 0);
     this._ps = { grantKey: s.grantKey };
     if (granted) { clearTimeout(this.ef); this.setState({ eyesFlash: true }); try { this.assets(); const g = new Audio('assets/sfx/shenron-grant.mp3'); g.volume = 0.8; g.currentTime = 0; const p = g.play(); p && p.catch(() => {}); } catch (e) {} this.ef = setTimeout(() => this.setState({ eyesFlash: false }), 1250); }
   }
-  componentWillUnmount() { window.removeEventListener('keydown', this.onKey); clearTimeout(this.ef); clearTimeout(this.sc1); clearTimeout(this.sc2); clearTimeout(this.sc3); clearTimeout(this.sc4); if (this.wishAudio) { this.wishAudio.pause(); this.wishAudio = null; } clearInterval(this.fadeIv); window.removeEventListener('ksummon', this.onSummon); window.removeEventListener('resize', this.onRz); clearTimeout(this.s1); clearTimeout(this.s2); window.removeEventListener('korbs', this.sync); window.removeEventListener('storage', this.sync); clearTimeout(this.tt); }
+  componentWillUnmount() { this.liftLayers(false); window.removeEventListener('keydown', this.onKey); clearTimeout(this.ef); clearTimeout(this.sc1); clearTimeout(this.sc2); clearTimeout(this.sc3); clearTimeout(this.sc4); if (this.wishAudio) { this.wishAudio.pause(); this.wishAudio = null; } clearInterval(this.fadeIv); window.removeEventListener('ksummon', this.onSummon); window.removeEventListener('resize', this.onRz); clearTimeout(this.s1); clearTimeout(this.s2); window.removeEventListener('korbs', this.sync); window.removeEventListener('storage', this.sync); clearTimeout(this.tt); }
   collect = () => {
     const set = this.read(); if (set.includes(this.n)) return;
     set.push(this.n); localStorage.setItem(this.KEY, JSON.stringify(set));
