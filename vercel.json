@@ -79,13 +79,58 @@
       "permanent": true
     },
     {
-      "source": "/Portfolio Home v2.dc.html",
-      "destination": "/",
-      "permanent": false
-    },
-    {
       "source": "/index.html",
       "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/Portfolio%20Home%20v2.dc.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/Portfolio Home v2.dc.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/About.dc.html",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/Play.dc.html",
+      "destination": "/things-i-love",
+      "permanent": true
+    },
+    {
+      "source": "/Infinity%20Case%20Study%20v2.dc.html",
+      "destination": "/infinity-withdrawals",
+      "permanent": true
+    },
+    {
+      "source": "/Infinity Case Study v2.dc.html",
+      "destination": "/infinity-withdrawals",
+      "permanent": true
+    },
+    {
+      "source": "/Infinity%20Invoicing%20Case%20Study.dc.html",
+      "destination": "/infinity-invoicing",
+      "permanent": true
+    },
+    {
+      "source": "/Infinity Invoicing Case Study.dc.html",
+      "destination": "/infinity-invoicing",
+      "permanent": true
+    },
+    {
+      "source": "/Pills%20Code%20Case%20Study.dc.html",
+      "destination": "/pills-code",
+      "permanent": true
+    },
+    {
+      "source": "/Pills Code Case Study.dc.html",
+      "destination": "/pills-code",
       "permanent": true
     }
   ]

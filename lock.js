@@ -20,9 +20,9 @@ window.KLOCK = {
 (function () {
   var C = window.KLOCK;
   var FILES = {
-    'infinity-withdrawals': ['infinity-withdrawals', 'Infinity Case Study v2.dc.html'],
-    'infinity-invoicing': ['infinity-invoicing', 'Infinity Invoicing Case Study.dc.html'],
-    'pills-code': ['pills-code', 'Pills Code Case Study.dc.html']
+    'infinity-withdrawals': ['infinity-withdrawals', '/infinity-withdrawals'],
+    'infinity-invoicing': ['infinity-invoicing', '/infinity-invoicing'],
+    'pills-code': ['pills-code', '/pills-code']
   };
   var KEY = 'kUnlock';
   function sig(p) { var h = 0; p = String(p); for (var i = 0; i < p.length; i++) h = (h * 31 + p.charCodeAt(i)) | 0; return 'v1-' + h; }
@@ -61,7 +61,7 @@ window.KLOCK = {
   (document.body || root).appendChild(ov);
 
   var f = ov.querySelector('#klock-f'), i = ov.querySelector('#klock-i'), e = ov.querySelector('#klock-e');
-  if (!/^https?:$/.test(location.protocol) || /\.dc\.html/.test(location.pathname)) ov.querySelector('#klock-b').href = 'Portfolio Home v2.dc.html';
+  if (!/^https?:$/.test(location.protocol) || /\.dc\.html/.test(location.pathname)) ov.querySelector('#klock-b').href = '/';
   i.addEventListener('focus', function () { i.style.borderColor = '#0f1115'; i.style.boxShadow = '0 0 0 4px #F1EFEC'; });
   i.addEventListener('blur', function () { i.style.borderColor = '#DFE4EE'; i.style.boxShadow = 'none'; });
   setTimeout(function () { i.focus(); }, 50);

@@ -11,7 +11,7 @@
 <div aria-hidden="true" style="height:{{ spacerH }};width:100%"></div>
 <div style="position:fixed;top:0;left:0;right:0;z-index:1000;pointer-events:auto;height:72px;padding:0 20px;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;background:{{ barBg }};-webkit-backdrop-filter:{{ barBlur }};backdrop-filter:{{ barBlur }};box-shadow:{{ barShadow }};transition:background .25s,box-shadow .25s">
 <sc-if value="{{ hasBack }}" hint-placeholder-val="{{ false }}"><a href="{{ backHref }}" aria-label="Back to work" style="display:flex;align-items:center;gap:8px;height:44px;padding:0 16px 0 12px;border-radius:22px;background:{{ btnBg }};box-shadow:{{ btnShadow }};transition:background .25s,box-shadow .25s;color:#0f1115;font:500 15px/1 'Schibsted Grotesk',sans-serif;text-decoration:none"><span aria-hidden="true" style="font-size:18px">←</span>Work</a></sc-if>
-<sc-if value="{{ noBack }}" hint-placeholder-val="{{ true }}"><a href="Portfolio Home v2.dc.html" aria-label="Kavin Madheswaran, home" style="display:block"><dc-import name="Logo" size="44" hint-size="44px,44px"></dc-import></a></sc-if>
+<sc-if value="{{ noBack }}" hint-placeholder-val="{{ true }}"><a href="/" aria-label="Kavin Madheswaran, home" style="display:block"><dc-import name="Logo" size="44" hint-size="44px,44px"></dc-import></a></sc-if>
 <button onClick="{{ toggle }}" aria-label="Open menu" aria-expanded="{{ openStr }}" style="appearance:none;border:0;margin:0;cursor:pointer;width:44px;height:44px;border-radius:50%;background:{{ btnBg }};box-shadow:{{ btnShadow }};transition:background .25s,box-shadow .25s;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0">
   <span style="display:block;width:18px;height:2px;border-radius:1px;background:#0f1115"></span>
   <span style="display:block;width:18px;height:2px;border-radius:1px;background:#0f1115"></span>
@@ -20,7 +20,7 @@
 <sc-if value="{{ open }}" hint-placeholder-val="{{ false }}">
 <div role="dialog" aria-modal="true" aria-label="Menu" style="position:fixed;inset:0;z-index:2000;background:#FFFFFF;display:flex;flex-direction:column;padding:28px 24px 40px;box-sizing:border-box;font-family:'Schibsted Grotesk',sans-serif">
   <div style="display:flex;justify-content:space-between;align-items:center">
-    <a href="Portfolio Home v2.dc.html" aria-label="Kavin Madheswaran, home" style="display:block"><dc-import name="Logo" size="48" hint-size="48px,48px"></dc-import></a>
+    <a href="/" aria-label="Kavin Madheswaran, home" style="display:block"><dc-import name="Logo" size="48" hint-size="48px,48px"></dc-import></a>
     <button onClick="{{ toggle }}" aria-label="Close menu" style="appearance:none;border:0;margin:0;cursor:pointer;width:44px;height:44px;border-radius:50%;background:#F1F2F4;color:#0f1115;font:400 24px/1 'Schibsted Grotesk',sans-serif;display:grid;place-items:center;padding:0">×</button>
   </div>
   <nav style="display:flex;flex-direction:column;gap:8px;margin-top:56px">
@@ -53,10 +53,10 @@ class Component extends DCLogic {
   setOpen(o) { document.documentElement.style.overflow = o ? 'hidden' : ''; this.setState({ open: o }); }
   renderVals() {
     const cur = this.props.current || '';
-    const links = [['work', 'Work', 'Portfolio Home v2.dc.html'], ['about', 'About', 'About.dc.html'], ['love', 'Things I love', 'Play.dc.html']]
+    const links = [['work', 'Work', '/'], ['about', 'About', '/about'], ['love', 'Things I love', '/things-i-love']]
       .map(([k, label, href]) => ({ label, href, cur: k === cur ? 'page' : 'false', color: k === cur ? '#0f1115' : '#5f6672' }));
     const sc = this.state.scrolled;
-    return { hasBack: !!this.props.back, noBack: !this.props.back, backHref: 'Portfolio Home v2.dc.html', spacerH: (this.props.spacer || 0) + 'px', barBg: sc ? 'rgba(255,255,255,.98)' : 'rgba(255,255,255,0)', barBlur: sc ? 'blur(12px)' : 'none', barShadow: sc ? '0 1px 0 rgba(15,17,21,.06), 0 6px 16px -6px rgba(15,17,21,.14)' : 'none', btnBg: sc ? 'transparent' : 'rgba(255,255,255,.9)', btnShadow: sc ? 'none' : '0 1px 2px rgba(15,17,21,.08),0 4px 14px rgba(15,17,21,.08)', show: this.state.narrow, open: this.state.open, openStr: String(this.state.open), toggle: () => this.setOpen(!this.state.open), links };
+    return { hasBack: !!this.props.back, noBack: !this.props.back, backHref: '/', spacerH: (this.props.spacer || 0) + 'px', barBg: sc ? 'rgba(255,255,255,.98)' : 'rgba(255,255,255,0)', barBlur: sc ? 'blur(12px)' : 'none', barShadow: sc ? '0 1px 0 rgba(15,17,21,.06), 0 6px 16px -6px rgba(15,17,21,.14)' : 'none', btnBg: sc ? 'transparent' : 'rgba(255,255,255,.9)', btnShadow: sc ? 'none' : '0 1px 2px rgba(15,17,21,.08),0 4px 14px rgba(15,17,21,.08)', show: this.state.narrow, open: this.state.open, openStr: String(this.state.open), toggle: () => this.setOpen(!this.state.open), links };
   }
 }
 </script>

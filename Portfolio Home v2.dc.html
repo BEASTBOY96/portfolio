@@ -38,15 +38,15 @@
     <aside style="width:max(0px, min(300px, (100vw - 899px) * 1000));flex:none;overflow:clip;padding-left:32px;margin-left:-32px">
       <div style="position:sticky;top:{{ asideTop }}">
       <div ref="{{ logoRef }}" style="padding-top:56px">
-        <a href="Portfolio Home v2.dc.html" aria-label="Kavin Madheswaran, home" style="display:block;width:68px;height:68px">
+        <a href="/" aria-label="Kavin Madheswaran, home" style="display:block;width:68px;height:68px">
           <dc-import name="Logo" size="68" hint-size="68px,68px"></dc-import>
         </a>
       </div>
       <div style="margin-top:{{ navMt }};height:{{ navH }}">
         <nav style="display:flex;flex-direction:column;gap:18px;font-size:16px">
-          <a href="Portfolio Home v2.dc.html" style="color:#0f1115;font-weight:500">Work</a>
-          <a href="Play.dc.html" style="color:#5f6672">Things I love</a>
-          <a href="About.dc.html" style="color:#5f6672">About</a>
+          <a href="/" style="color:#0f1115;font-weight:500">Work</a>
+          <a href="/things-i-love" style="color:#5f6672">Things I love</a>
+          <a href="/about" style="color:#5f6672">About</a>
         </nav>
         <div style="margin-top:72px;padding-left:2px;width:20px;height:20px"><dc-import name="Orb" n="3" size="20" style="position:relative;opacity:.9" hint-size="20px,20px"></dc-import></div>
       </div>
@@ -184,9 +184,9 @@ class Component extends DCLogic {
   }
   projects() {
     return [
-      { slot: 'v2-infinity', bg: '#DCE6F6', w: 'clamp(270px,30.6vw,468px)', ar: 1.2143, full: 'assets/infinity/console-remittances.jpg', alt: 'Infinity withdrawal console with remittances and live FX rate', title: 'Opening the black box of cross-border withdrawals', meta: 'Infinity · Fintech web app · 2025', href: 'Infinity Case Study v2.dc.html' },
-      { slot: 'v2-pills-code', bg: '#FCE7D8', w: 'clamp(288px,41.4vw,648px)', ar: 1.6429,  alt: 'Pills Code scan a prescription screen', title: 'Taking the manual work out of prescription coding', meta: 'Pills Code · Desktop web app · 2026', href: 'Pills Code Case Study.dc.html' },
-      { slot: 'v2-invoicing', bg: '#D8ECE6', w: 'clamp(270px,30.6vw,468px)', ar: 1.2143, full: 'assets/invoicing/list.jpg', alt: 'Infinity invoicing list with statuses', title: 'One invoicing system. Four different journeys.', meta: 'Infinity · Fintech web app · 2025', href: 'Infinity Invoicing Case Study.dc.html' },
+      { slot: 'v2-infinity', bg: '#DCE6F6', w: 'clamp(270px,30.6vw,468px)', ar: 1.2143, full: 'assets/infinity/console-remittances.jpg', alt: 'Infinity withdrawal console with remittances and live FX rate', title: 'Opening the black box of cross-border withdrawals', meta: 'Infinity · Fintech web app · 2025', href: '/infinity-withdrawals' },
+      { slot: 'v2-pills-code', bg: '#FCE7D8', w: 'clamp(288px,41.4vw,648px)', ar: 1.6429,  alt: 'Pills Code scan a prescription screen', title: 'Taking the manual work out of prescription coding', meta: 'Pills Code · Desktop web app · 2026', href: '/pills-code' },
+      { slot: 'v2-invoicing', bg: '#D8ECE6', w: 'clamp(270px,30.6vw,468px)', ar: 1.2143, full: 'assets/invoicing/list.jpg', alt: 'Infinity invoicing list with statuses', title: 'One invoicing system. Four different journeys.', meta: 'Infinity · Fintech web app · 2025', href: '/infinity-invoicing' },
       { slot: 'v2-pills-deliver', soon: true, bg: '#E6E4F6', w: 'clamp(270px,30.6vw,468px)', full: 'assets/deliver/cycles.jpg', alt: 'Pills Deliver delivery cycles dashboard', title: 'Closing the loop on pharmacy prescription delivery', meta: 'Pills Deliver · Web & mobile app · 2026' }
     ];
   }

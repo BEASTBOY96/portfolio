@@ -60,9 +60,9 @@
       </div>
       <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px">
         <nav style="display:flex;gap:20px;font-size:14px">
-          <a href="Portfolio Home v2.dc.html" style="color:#fff">Work</a>
-          <a href="About.dc.html" style="color:#fff">About</a>
-          <a href="Play.dc.html" style="color:#fff">Things I love</a>
+          <a href="/" style="color:#fff">Work</a>
+          <a href="/about" style="color:#fff">About</a>
+          <a href="/things-i-love" style="color:#fff">Things I love</a>
         </nav>
         <span>© 2026</span>
         <button onClick="{{ toggleMute }}" aria-pressed="{{ mutedAria }}" aria-label="{{ muteLabel }}" title="{{ muteLabel }}" style="width:34px;height:34px;padding:0;border-radius:50%;border:1.5px solid rgba(255,255,255,.6);background:transparent;color:#fff;cursor:pointer;display:grid;place-items:center;transition:transform .25s cubic-bezier(.34,1.56,.64,1), background .2s" style-hover="transform:translateY(-3px);background:rgba(255,255,255,.14)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"></path><sc-if value="{{ muted }}" hint-placeholder-val="{{ false }}"><path d="M16 9.5l5 5M21 9.5l-5 5"></path></sc-if><sc-if value="{{ unmuted }}" hint-placeholder-val="{{ true }}"><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.2 6.5a8 8 0 0 1 0 11"></path></sc-if></svg></button>

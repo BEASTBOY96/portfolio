@@ -13,7 +13,7 @@ Static portfolio site deployed on Vercel. No build step: every page is a self-co
 | `/infinity-invoicing` | `Infinity Invoicing Case Study.dc.html` | Case study |
 | `/pills-code` | `Pills Code Case Study.dc.html` | Case study |
 
-Routes are defined in `vercel.json` (rewrites + redirects). Internal links use the file names so pages also work when opened locally.
+Routes are defined in `vercel.json` (rewrites + redirects). Internal links in deploy/ use the clean routes; old `.dc.html` page URLs redirect to them.
 
 ## Shared components
 
