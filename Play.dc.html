@@ -21,19 +21,18 @@
 </helmet>
 <dc-import name="Loader" hint-size="0px,0px"></dc-import>
 <div style="background:#FFFFFF;color:#0f1115;font:400 18px/1.65 'Schibsted Grotesk',sans-serif;overflow-x:clip"><div style="position:relative;z-index:1;background:#FFFFFF">
-  <div style="display:flex;max-width:1440px;margin:0 auto;padding:0 clamp(20px,4vw,64px);box-sizing:border-box">
+  <div style="display:flex;max-width:max(1440px, min(1600px, 64vw));margin:0 auto;padding:0 clamp(20px,4vw,64px);box-sizing:border-box">
 <sc-if value="{{ notNarrow }}" hint-placeholder-val="{{ true }}">
     <aside style="width:max(0px, min(300px, (100vw - 899px) * 1000));flex:none;overflow:hidden;padding-left:32px;margin-left:-32px">
-      <div style="position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:space-between;padding:56px 0 56px">
+      <div style="padding-top:56px">
         <a href="/" aria-label="Kavin Madheswaran, home" style="display:block;width:68px;height:68px">
           <dc-import name="Logo" size="68" hint-size="68px,68px"></dc-import>
         </a>
-        <nav style="display:flex;flex-direction:column;gap:18px;font-size:16px">
+        <nav style="display:flex;flex-direction:column;gap:18px;font-size:16px;line-height:26px;margin-top:calc(50vh - 200px)">
           <a href="/" style="color:#5f6672">Work</a>
           <a href="/things-i-love" style="color:#0f1115;font-weight:500">Things I love</a>
           <a href="/about" style="color:#5f6672">About</a>
         </nav>
-        <span></span>
       </div>
     </aside>
 </sc-if>
