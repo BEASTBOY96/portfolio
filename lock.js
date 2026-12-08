@@ -11,7 +11,7 @@ window.KLOCK = {
   locked: {
     'infinity-withdrawals': false,
     'infinity-invoicing':   false,
-    'pills-code':           false
+    'pills-code':           true
   },
   contact: 'kvnkmr449@gmail.com'
 };
